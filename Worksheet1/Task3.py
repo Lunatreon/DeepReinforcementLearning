@@ -1,4 +1,7 @@
-import task2
+if __package__:
+    from . import task2
+else:
+    import task2
 
 class task3Gridworld(task2.GridWorld):
     def get_states(self):
@@ -116,49 +119,50 @@ class task3Gridworld(task2.GridWorld):
             print()
 
 
-env = task3Gridworld(width=3, height=1)
+if __name__ == "__main__":
+    env = task3Gridworld(width=3, height=1)
 
-# Replace the random map with a known test map.
-env.grid = [[0, 0, 2]]
-env.grid_initState = [row[:] for row in env.grid]
-env.reset()
+    # Replace the random map with a known test map.
+    env.grid = [[0, 0, 2]]
+    env.grid_initState = [row[:] for row in env.grid]
+    env.reset()
 
-V = env.value_iteration(gamma=0.9)
-policy = env.policy_extraction(V, gamma=0.9)
+    V = env.value_iteration(gamma=0.9)
+    policy = env.policy_extraction(V, gamma=0.9)
 
-for state in env.get_states():
-    print(
-        f"State {state}: "
-        f"value={V[state]:.3f}, action={policy[state]}"
-    )
+    for state in env.get_states():
+        print(
+            f"State {state}: "
+            f"value={V[state]:.3f}, action={policy[state]}"
+        )
 
-env = task3Gridworld()
-V = env.value_iteration()
-policy = env.policy_extraction(V)
+    env = task3Gridworld()
+    V = env.value_iteration()
+    policy = env.policy_extraction(V)
 
-env.render()
-print("\nPolicy:")
-env.render_policy(policy)
+    env.render()
+    print("\nPolicy:")
+    env.render_policy(policy)
 
-state = env.reset()
-G = 0.0
-gamma = 0.9
+    state = env.reset()
+    G = 0.0
+    gamma = 0.9
 
-for step in range(100):
-    action = policy[state]
-    next_state, r, terminated = env.step(action)
+    for step in range(100):
+        action = policy[state]
+        next_state, r, terminated = env.step(action)
 
-    print(
-        f"{state} -- action {action} --> {next_state}, "
-        f"reward={r}, terminal={terminated}"
-    )
+        print(
+            f"{state} -- action {action} --> {next_state}, "
+            f"reward={r}, terminal={terminated}"
+        )
 
-    G += r * gamma ** step
-    state = next_state
+        G += r * gamma ** step
+        state = next_state
 
-    if terminated:
-        print(f"Terminated at step {step + 1} with total discounted reward G={G:.3f}")
-        break
+        if terminated:
+            print(f"Terminated at step {step + 1} with total discounted reward G={G:.3f}")
+            break
 
-print("Actual discounted return:", G)
-print("Predicted value:", V[(0, 0)])
+    print("Actual discounted return:", G)
+    print("Predicted value:", V[(0, 0)])
