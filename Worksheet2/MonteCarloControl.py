@@ -63,8 +63,6 @@ def monte_carlo_control(env, actions, episodes=1000, gamma=0.9, epsilon=0.1):
 
     return Q, Returns
 
-Q = defaultdict(lambda: 0)
-Returns = defaultdict(lambda: [])
 if __name__ == "__main__":
     env = task3Gridworld(width=5, height=5)
     env.render()

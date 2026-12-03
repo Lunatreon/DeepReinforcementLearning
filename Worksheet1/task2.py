@@ -89,7 +89,7 @@ class GridWorld:
             if self.get_cell(*new_position) == -1:
                 return new_position, -1, False  # Return new position, reward, and if terminated
         else:
-            return new_position, -1, False
+            return self.agent_position, -1, False
 
         if self.get_cell(*self.agent_position) == 0:
             return new_position, 0, False  # Return new position, reward, and if terminated
