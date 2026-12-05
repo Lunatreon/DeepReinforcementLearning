@@ -7,7 +7,7 @@ import sys
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from Worksheet1.Task3 import task3Gridworld
+from homework_1_1007701.Task3 import task3Gridworld
 
 
 actions = [0, 1, 2, 3]  # Assuming 4 actions: up, down, left, right

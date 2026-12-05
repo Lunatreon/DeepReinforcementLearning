@@ -1,6 +1,6 @@
 import MonteCarloControl
 from collections import defaultdict
-from Worksheet1.Task3 import task3Gridworld
+from homework_1_1007701.Task3 import task3Gridworld
 from matplotlib import pyplot as plt
 
 def sarsa(env, Q, actions, steps=100, alpha=0.1, gamma=0.9, epsilon=0.1, printing=False):
@@ -53,7 +53,7 @@ def q_learning(env, Q, actions, steps=100, alpha=0.1, gamma=0.9, epsilon=0.1, pr
     return Q, G
 
 if __name__ == "__main__":
-    env = task3Gridworld(width=10, height=10)
+    env = task3Gridworld(width=8, height=8)
     env.render()
     Q_sarsa = defaultdict(lambda: 0)
 

@@ -10,6 +10,7 @@ from turtle import width
 
 class GridWorld:
     def __init__(self, width=6, height=6):
+        random.seed(161)  # Set a fixed seed for reproducibility
         self.width = width
         self.height = height
         self.grid = [[0 for _ in range(width)] for _ in range(height)]
